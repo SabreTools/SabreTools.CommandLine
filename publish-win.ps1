@@ -11,6 +11,13 @@ param(
     [switch]$NO_BUILD
 )
 
+# Ensure that the dotnet executable exists
+if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
+{
+    Write-Host "The .NET 11 (or greater) SDK needs to be installed and in PATH"
+    exit 127
+}
+
 # Set the current directory as a variable
 $BUILD_FOLDER = $PSScriptRoot
 
