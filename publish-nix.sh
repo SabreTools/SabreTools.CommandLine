@@ -8,8 +8,7 @@
 
 # Optional parameters
 NO_BUILD=false
-while getopts "b" OPTION
-do
+while getopts "b" OPTION; do
     case $OPTION in
     b)
         NO_BUILD=true
@@ -31,8 +30,7 @@ fi
 BUILD_FOLDER=$PWD
 
 # Only build if requested
-if [ $NO_BUILD = false ]
-then
+if [ $NO_BUILD = false ]; then
     # Restore Nuget packages for all builds
     echo "Restoring Nuget packages"
     dotnet restore

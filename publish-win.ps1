@@ -12,8 +12,7 @@ param(
 )
 
 # Ensure that the dotnet executable exists
-if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
-{
+if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue)) {
     Write-Host "The .NET 11 (or greater) SDK needs to be installed and in PATH"
     exit 127
 }
@@ -22,8 +21,7 @@ if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
 $BUILD_FOLDER = $PSScriptRoot
 
 # Only build if requested
-if (!$NO_BUILD.IsPresent)
-{
+if (!$NO_BUILD.IsPresent) {
     # Restore Nuget packages for all builds
     Write-Host "Restoring Nuget packages"
     dotnet restore
